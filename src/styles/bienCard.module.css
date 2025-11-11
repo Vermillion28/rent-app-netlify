@@ -1,0 +1,467 @@
+.propertyCard {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.propertyCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.propertyImage {
+  height: 200px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 3rem;
+}
+
+.propertyImagePlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.propertyImagePlaceholder span {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.propertyStatus {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.statusAvailable {
+  background-color: rgba(39, 174, 96, 0.95);
+  color: white;
+}
+
+.statusOccupied {
+  background-color: rgba(52, 152, 219, 0.95);
+  color: white;
+}
+
+.statusMaintenance {
+  background-color: rgba(243, 156, 18, 0.95);
+  color: white;
+}
+
+.statusUnknown {
+  background-color: rgba(116, 125, 140, 0.95);
+  color: white;
+}
+
+.propertyDetails {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.propertyHeader {
+  margin-bottom: 12px;
+}
+
+.propertyTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.propertyAddress {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.propertyAddress::before {
+  content: '📍';
+  font-size: 0.8rem;
+  margin-top: 1px;
+}
+
+.propertySpecs {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.specItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  text-align: center;
+}
+
+.specItem:not(:last-child) {
+  border-right: 1px solid var(--border);
+}
+
+.specLabel {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.specValue {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.propertyPrice {
+  background: linear-gradient(135deg, var(--secondary), #2980b9);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-align: center;
+  margin: 12px 0;
+}
+
+.propertyActions {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.actionButton {
+  flex: 1;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.actionButtonPrimary {
+  background-color: var(--secondary);
+  color: white;
+}
+
+.actionButtonPrimary:hover {
+  background-color: #2980b9;
+  transform: translateY(-1px);
+}
+
+.actionButtonOutline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.actionButtonOutline:hover {
+  background: #f8fafc;
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+/* Badges pour les caractéristiques supplémentaires */
+.propertyFeatures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.featureBadge {
+  background: #f1f5f9;
+  color: var(--text-light);
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* États spéciaux */
+.propertyCardHighlighted {
+  border: 2px solid var(--secondary);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.15);
+}
+
+.propertyCardNew::before {
+  content: 'Nouveau';
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--success);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  z-index: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .propertyCard {
+    margin: 0 8px;
+  }
+  
+  .propertyImage {
+    height: 160px;
+    font-size: 2.5rem;
+  }
+  
+  .propertyDetails {
+    padding: 16px;
+  }
+  
+  .propertyTitle {
+    font-size: 1.1rem;
+  }
+  
+  .propertySpecs {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  
+  .specItem {
+    flex: 1;
+    min-width: 80px;
+  }
+  
+  .specItem:not(:last-child) {
+    border-right: none;
+  }
+  
+  .propertyActions {
+    flex-direction: column;
+  }
+  
+  .actionButton {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .propertyImage {
+    height: 140px;
+    font-size: 2rem;
+  }
+  
+  .propertySpecs {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .specItem {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    padding: 8px 0;
+  }
+  
+  .specItem:not(:last-child) {
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.propertyCard {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Modal Overlay */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modalContent {
+  background: white;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.modalHeader h2 {
+  margin: 0;
+  color: #333;
+  font-size: 1.5rem;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #6c757d;
+  line-height: 1;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeButton:hover {
+  color: #333;
+}
+
+/* Formulaire */
+.propertyForm {
+  padding: 1.5rem;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.formGroup label {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #495057;
+}
+
+.formGroup input,
+.formGroup select {
+  padding: 0.75rem;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.formGroup input:focus,
+.formGroup select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* Actions du modal */
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e9ecef;
+}
+
+.cancelButton {
+  padding: 0.75rem 1.5rem;
+  border: 1px solid #6c757d;
+  background: white;
+  color: #6c757d;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.cancelButton:hover {
+  background: #6c757d;
+  color: white;
+}
+
+.saveButton {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  background: #007bff;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.saveButton:hover {
+  background: #0056b3;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+  
+  .modalActions {
+    flex-direction: column;
+  }
+}
+

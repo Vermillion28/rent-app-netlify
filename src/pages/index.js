@@ -1,78 +1,171 @@
-import Image from "next/image";
-import { Geist, Geist_Mono } from "next/font/google";
+import { useState } from 'react'
+import Head from 'next/head'
+import Link from 'next/link'
+import styles from '../styles/home.module.css'
+import Image from 'next/image'
+import {Home, User2, ChartColumnDecreasing, FilePen, Euro, Wrench, Calendar, Bell  } from 'lucide-react'
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+export default function HomePage() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+  const features = [
+    {
+      icon: <Home/>,
+      title: 'Gestion des Biens',
+      description: 'Suivez et gérez facilement tous vos biens immobiliers en un seul endroit'
+    },
+    {
+      icon: <User2/>,
+      title: 'Gestion des Locataires',
+      description: 'Centralisez les informations de vos locataires et leurs contrats'
+    },
+    {
+      icon: <Euro/>,
+      title: 'Suivi des Paiements',
+      description: 'Visualisez les loyers payés et en attente en temps réel'
+    },
+    {
+      icon: <Wrench/>,
+      title: 'Maintenance',
+      description: 'Gérez les demandes de réparation et l\'entretien de vos propriétés'
+    },
+    {
+      icon: <ChartColumnDecreasing/>,
+      title: 'Rapports Détaillés',
+      description: 'Générez des rapports financiers et de performance de votre patrimoine'
+    },
+    {
+      icon: <Bell/>,
+      title: 'Alertes Intelligentes',
+      description: 'Soyez alerté des paiements en retard et des échéances importantes'
+    }
+  ]
 
-export default function Home() {
   return (
-    <div
-      className={`${geistSans.className} ${geistMono.className} flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black`}
-    >
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the index.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <>
+      <Head>
+        <title>GestionLocative - Solution complète de gestion immobilière</title>
+        <meta name="description" content="Simplifiez la gestion de votre patrimoine immobilier avec notre application complète" />
+      </Head>
+
+      <div className={styles.landingPage}>
+        {/* Navigation */}
+        <nav className={styles.navbar}>
+          <div className={styles.navContainer}>
+            <div className={styles.logo}>
+              <span className={styles.logoIcon}><Home/></span>
+              <span className={styles.logoText}>GestionLocative</span>
+            </div>
+            
+            <div className={`${styles.navLinks} ${isMenuOpen ? styles.navLinksOpen : ''}`}>
+              <a href="#features">Fonctionnalités</a>
+              <a href="#about">À propos</a>
+              <Link href="/dashboard" className={styles.getStartedBtn}>
+                Commencer
+              </Link>
+            </div>
+
+            <button 
+              className={styles.menuToggle}
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs/pages/getting-started?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </nav>
+
+        {/* Hero Section */}
+        <section className={styles.hero}>
+          <div className={styles.heroContainer}>
+            <div className={styles.heroContent}>
+              <h1 className={styles.heroTitle}>
+                Gérez votre patrimoine immobilier 
+                <span className={styles.highlight}> en toute simplicité</span>
+              </h1>
+              <p className={styles.heroDescription}>
+                GestionLocative révolutionne la gestion de vos biens immobiliers. 
+                Centralisez locataires, loyers, maintenance et documents en un seul endroit. 
+                Fini la paperasse, place à l'efficacité.
+              </p>
+              <div className={styles.heroButtons}>
+                <Link href="/dashboard" className={styles.primaryButton}>
+                  Commencer gratuitement
+                </Link>
+                <a href="#features" className={styles.secondaryButton}>
+                  Découvrir les fonctionnalités
+                </a>
+              </div>
+            </div>
+            <div className={styles.heroImage}>
+              <Image src="/immobilierDigital.jpeg" alt="Hero Image" width={500} height={500} />
+            </div>
+          </div>
+        </section>
+
+        {/* Features Section */}
+        <section id="features" className={styles.features}>
+          <div className={styles.container}>
+            <div className={styles.sectionHeader}>
+              <h2>Une solution complète pour les propriétaires</h2>
+              <p>Tout ce dont vous avez besoin pour gérer efficacement votre patrimoine immobilier</p>
+            </div>
+            
+            <div className={styles.featuresGrid}>
+              {features.map((feature, index) => (
+                <div key={index} className={styles.featureCard}>
+                  <div className={styles.featureIcon}>{feature.icon}</div>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section className={styles.cta}>
+          <div className={styles.container}>
+            <div className={styles.ctaContent}>
+              <h2>Prêt à simplifier votre gestion locative ?</h2>
+              <p>Rejoignez des centaines de propriétaires qui font confiance à GestionLocative</p>
+              <Link href="/dashboard" className={styles.ctaButton}>
+                Commencer maintenant
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className={styles.footer}>
+          <div className={styles.container}>
+            <div className={styles.footerContent}>
+              <div className={styles.footerSection}>
+                <div className={styles.logo}>
+                  <span className={styles.logoIcon}><Home/></span>
+                  <span className={styles.logoText}>GestionLocative</span>
+                </div>
+                <p>La solution tout-en-un pour la gestion de votre patrimoine immobilier.</p>
+              </div>
+              
+              <div className={styles.footerSection}>
+                <h4>Navigation</h4>
+                <Link href="/dashboard">Tableau de bord</Link>
+                <a href="#features">Fonctionnalités</a>
+                <a href="#about">À propos</a>
+              </div>
+              
+              <div className={styles.footerSection}>
+                <h4>Légal</h4>
+                <a href="#">Confidentialité</a>
+                <a href="#">Conditions d'utilisation</a>
+                <a href="#">Mentions légales</a>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </>
+  )
 }
